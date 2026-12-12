@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- CapyCanto — Copyright (C) 2026 Gabriel Olmos. SPDX-License-Identifier: AGPL-3.0-only. Ver NOTICE.md -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapyCanto</title>
+<meta name="author" content="Gabriel Olmos">
+<meta name="description" content="Entrenador de canto: el piano muestra la nota, tú la cantas y la app te guía.">
+<!-- Garantía técnica de privacidad: la página no puede conectarse a ningún otro sitio. La app de Mac impone la misma regla. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CapyCanto</h1>
+  <nav id="modes" aria-label="Ejercicio"></nav>
+  <div class="tools">
+    <button id="open-progress" class="quiet">Progreso</button>
+    <button id="open-settings" class="quiet">Ajustes</button>
+    <button id="open-about" class="quiet">Acerca de</button>
+  </div>
+</header>
+
+<div id="update" role="status" hidden>
+  <p id="update-text"></p>
+  <p id="update-notes"></p>
+  <button id="update-go" class="main"></button>
+  <button id="update-later" class="quiet">Después</button>
+</div>
+
+<main>
+  <section class="coach">
+    <svg id="capy" viewBox="58 22 94 94" aria-hidden="true">
+      <path d="M73 68C70 26 128 22 128 58" fill="none" stroke="#4a4a52" stroke-width="10"/>
+      <path d="M73 68C70 26 128 22 128 58" fill="none" stroke="#0a0a0b" stroke-width="7"/>
+      <rect x="66" y="52" width="80" height="60" rx="28" fill="#a8744a"/>
+      <rect x="104" y="66" width="44" height="40" rx="18" fill="#8a5c36"/>
+      <ellipse cx="140" cy="78" rx="5" ry="3.5" fill="#3a2616"/>
+      <circle id="blush" cx="116" cy="94" r="6" fill="#e08a7a" opacity="0"/>
+      <g id="eye-open"><circle cx="96" cy="76" r="5" fill="#1b120a"/><circle cx="97.5" cy="74.5" r="1.6" fill="#fff"/></g>
+      <path id="eye-closed" d="M90 77Q96 81 102 77" fill="none" stroke="#1b120a" stroke-width="3" stroke-linecap="round"/>
+      <path id="smile" d="M124 96Q132 103 140 96" fill="none" stroke="#3a2616" stroke-width="2.5" stroke-linecap="round"/>
+      <g id="mouth"><ellipse cx="132" cy="97" rx="7" ry="8" fill="#3a2616"/><ellipse cx="132" cy="101" rx="4.5" ry="2.8" fill="#e07a8a"/></g>
+      <rect x="62" y="62" width="20" height="28" rx="8" fill="#0a0a0b" stroke="#4a4a52" stroke-width="1.5"/>
+      <rect id="led" x="65" y="69" width="4" height="14" rx="2"/>
+    </svg>
+    <div class="say">
+      <p id="label"></p>
+      <p id="note" aria-live="polite">Hola</p>
+      <p id="hint"></p>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div id="scale"><i id="zone"></i><i class="mid"></i><i id="needle"></i></div>
+      <div class="ends"><span>más grave</span><b id="cents"></b><span>más agudo</span></div>
+    </div>
+  </section>
+
+  <section class="stage">
+    <canvas id="trail"></canvas>
+    <div id="panel"></div>
+    <div id="piano" role="group" aria-label="Piano"></div>
+  </section>
+</main>
+
+<footer>
+  <div id="dots" aria-hidden="true"></div>
+  <div class="actions">
+    <button id="phrase" hidden>Escuchar frase <kbd>←</kbd></button>
+    <button id="repeat" disabled>Repetir nota <kbd>espacio</kbd></button>
+    <button id="skip" disabled>Saltar <kbd>→</kbd></button>
+    <button id="go" class="main">Empezar</button>
+  </div>
+</footer>
+
+<input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.aif,.aiff,.ogg" hidden>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Ajustes</h2>
+    <label for="voice">Tipo de voz<select id="voice"></select></label>
+    <div class="pair">
+      <label for="low">Nota más grave<select id="low"></select></label>
+      <label for="high">Nota más aguda<select id="high"></select></label>
+    </div>
+    <button type="button" id="measure">Medir mi voz</button>
+    <div class="pair">
+      <label for="tol">Exigencia<select id="tol">
+        <option value="50">Fácil (±50 cents)</option><option value="30">Media (±30 cents)</option><option value="15">Difícil (±15 cents)</option>
+      </select></label>
+      <label for="hold">Mantener la nota<select id="hold">
+        <option value="0.6">Corto (0,6 s)</option><option value="1">Normal (1 s)</option><option value="2">Largo (2 s)</option>
+      </select></label>
+    </div>
+    <div class="pair">
+      <label for="names">Nombres de las notas<select id="names">
+        <option value="es">Do Re Mi</option><option value="en">C D E</option>
+      </select></label>
+      <label for="volume">Volumen del piano<input id="volume" type="range" min="0" max="1" step="0.05"></label>
+    </div>
+    <label for="mic">Micrófono<select id="mic"><option value="">Predeterminado</option></select></label>
+    <label class="check" for="octave"><input id="octave" type="checkbox"> Aceptar la nota en otra octava</label>
+    <div id="updates" hidden>
+      <label class="check" for="auto"><input id="auto" type="checkbox"> Buscar actualizaciones al abrir</label>
+      <p class="note">Solo consulta en GitHub si hay una versión nueva. No envía tu voz, tus canciones ni tu progreso.</p>
+      <div class="row"><button type="button" id="search">Buscar ahora</button><button type="button" id="go-back" class="quiet" hidden></button></div>
+      <p id="search-result" class="note" role="status"></p>
+    </div>
+    <button class="main">Listo</button>
+  </form>
+</dialog>
+
+<dialog id="progress" aria-labelledby="progress-title">
+  <form method="dialog">
+    <h2 id="progress-title">Tu progreso</h2>
+    <div id="progress-body"></div>
+    <button class="main">Cerrar</button>
+  </form>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog">
+    <h2 id="about-title">CAPYCANTO</h2>
+    <p id="version"></p>
+    <p class="by">by Gabriel Olmos</p>
+    <p class="legal">Copyright (C) 2026 Gabriel Olmos<br>Software libre bajo la licencia GNU AGPLv3, sin ninguna garantía. Las versiones modificadas deben conservar este crédito. CapyCanto, su logo y su mascota son marcas del autor.</p>
+    <p class="legal">Tu voz, tus canciones y tu progreso se quedan en tu equipo.</p>
+    <p><span>Escucha la música del autor:</span><a href="https://www.instagram.com/gabrielolmosmusic/" target="_blank" rel="noopener noreferrer">Instagram · @gabrielolmosmusic</a></p>
+    <p><span>Código del proyecto:</span><a href="https://github.com/GbrlOl" target="_blank" rel="noopener noreferrer">GitHub · GbrlOl</a></p>
+    <button class="main" autofocus>Cerrar</button>
+  </form>
+</dialog>
+
+<script src="pitch.js"></script>
+<script src="library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

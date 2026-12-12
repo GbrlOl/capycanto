@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Logo de CapyCanto. Copyright (C) 2026 Gabriel Olmos. Todos los derechos reservados: ver TRADEMARKS.md -->
+  <defs><clipPath id="c"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath></defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#ff9a3c"/>
+  <g clip-path="url(#c)">
+    <rect x="100" y="742" width="824" height="182" fill="#f6efe9"/>
+    <rect x="100" y="728" width="824" height="18" fill="#7a2233"/>
+    <path d="M237.300 742V924M374.600 742V924M512 742V924M649.300 742V924M786.600 742V924" stroke="#b9aca1" stroke-width="7"/>
+    <path d="M196 742h82v100h-82zM333 742h82v100h-82zM608 742h82v100h-82zM745 742h82v100h-82z" fill="#17100c"/>
+    <g transform="translate(-190 -32) scale(6.600)">
+      <path d="M73 68C70 26 128 22 128 58" fill="none" stroke="#4a4a52" stroke-width="10"/>
+      <path d="M73 68C70 26 128 22 128 58" fill="none" stroke="#0a0a0b" stroke-width="7"/>
+      <rect x="66" y="52" width="80" height="60" rx="28" fill="#a8744a"/>
+      <rect x="104" y="66" width="44" height="40" rx="18" fill="#8a5c36"/>
+      <ellipse cx="140" cy="78" rx="5" ry="3.500" fill="#3a2616"/>
+      <circle cx="116" cy="94" r="6" fill="#e08a7a" opacity="0.650"/>
+      <path d="M89 77Q96 82 103 77" fill="none" stroke="#1b120a" stroke-width="3.400" stroke-linecap="round"/>
+      <ellipse cx="131" cy="97" rx="8" ry="9" fill="#3a2616"/>
+      <ellipse cx="131" cy="102" rx="5" ry="3" fill="#e07a8a"/>
+      <rect x="62" y="62" width="20" height="28" rx="8" fill="#0a0a0b" stroke="#4a4a52" stroke-width="1.500"/>
+      <rect x="65.500" y="69" width="4" height="14" rx="2" fill="#2fd6c3"/>
+    </g>
+  </g>
+</svg>

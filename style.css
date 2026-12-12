@@ -1,0 +1,122 @@
+/* CapyCanto — Copyright (C) 2026 Gabriel Olmos. SPDX-License-Identifier: AGPL-3.0-only. Ver NOTICE.md */
+/* Paleta "Mandarina" de CapyPump: naranja = la nota que buscas, turquesa = afinado, rosa = fuera. */
+:root{color-scheme:dark;--piano:clamp(110px,22vh,190px);--bg:#110d0a;--panel:#1b1512;--line:#3a2f28;--ink:#f6efe9;--dim:#b3a397;--goal:#ff9a3c;--ok:#2fd6c3;--off:#ff5f7e;--ivory:#f6efe9}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded","Avenir Next",Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header,footer{display:flex;align-items:center;gap:12px 20px;padding:10px max(16px,2vw);flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:700}
+h2{font-size:26px;line-height:1.1;margin:0}
+p{margin:0}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--dim)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+nav button,.quiet{border-color:transparent;background:none;color:var(--dim);flex:none;padding:0 11px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.main{background:var(--goal);border-color:var(--goal);color:#241003;font-weight:700;padding:0 26px}
+kbd{font:inherit;font-size:13px;color:var(--dim);margin-left:6px}
+
+main{flex:1 0 auto;display:flex;flex-direction:column}
+.coach{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,36%);align-items:center;gap:8px 20px;padding:4px max(16px,2vw) 14px}
+#capy{width:118px;height:118px}
+#led{fill:var(--goal)}
+#mouth,#eye-closed{display:none}
+#mouth{transform-origin:132px 93px}
+.singing #mouth,.happy #eye-closed{display:block}
+.singing #smile,.happy #eye-open{display:none}
+.happy #blush{opacity:.65}.happy #led{fill:var(--ok)}
+#label{color:var(--dim);min-height:1.45em}
+#note{font-size:clamp(44px,7vw,68px);line-height:1;font-weight:700;color:var(--goal)}
+#hint{font-size:19px;min-height:1.45em}
+.happy #hint{color:var(--ok)}
+#scale{position:relative;height:38px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%) var(--panel);overflow:hidden}
+#scale i{position:absolute;top:0;bottom:0;left:50%}
+#zone{background:var(--ok);opacity:.28;transform:translateX(-50%)}
+.mid{width:2px;margin-left:-1px;background:var(--ok)}
+#needle{width:6px;margin-left:-3px;border-radius:3px;background:var(--off);opacity:0}
+#needle.in{background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-top:4px}
+.ends b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.stage{flex:1 0 400px;position:relative;display:flex;flex-direction:column;background:#1b1512}
+#trail{position:absolute;top:0;left:0;width:100%;height:calc(100% - var(--piano))}
+#piano{position:relative;margin-top:auto;height:var(--piano);flex:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-top:5px solid #7a2233}
+#piano button{position:absolute;top:0;min-height:0;padding:0;border-radius:0 0 7px 7px;display:flex;align-items:flex-end;justify-content:center;font-size:13px;overflow:hidden}
+#piano .w{height:100%;background:linear-gradient(#ddd2c8,var(--ivory) 14%);border:1px solid #8d7f74;border-top:0;color:#5d4f45;padding-bottom:6px}
+#piano .b{height:61%;z-index:2;background:linear-gradient(#241d19,#0c0908);border:1px solid #000;border-top:0}
+#piano .out{filter:brightness(.62)}
+#piano .goal{background:linear-gradient(to top,var(--ok) var(--p,0%),var(--goal) var(--p,0%));color:#241003;font-weight:700}
+#piano .sung{box-shadow:inset 0 0 0 4px var(--off)}
+#piano .sung.hit{box-shadow:inset 0 0 0 4px var(--ok)}
+#piano .down{filter:brightness(.85)}
+
+#panel{position:absolute;inset:0 0 auto;bottom:var(--piano);display:grid;place-items:center;padding:12px 16px;overflow:auto;background:#110d0ad9}
+#panel:empty{display:none}
+.card{width:min(680px,100%);display:grid;gap:14px}
+.card p{max-width:62ch}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.figs b{display:block;font-size:clamp(24px,4vw,34px);line-height:1.1;color:var(--ok);font-variant-numeric:tabular-nums}
+.figs span,.note{color:var(--dim);font-size:14px}
+.bars{display:grid;gap:5px;font-size:14px}
+.bars div{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;align-items:center;gap:10px}
+.bars i{height:10px;border-radius:5px;background:var(--goal);min-width:3px}
+.bars em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+
+.songs{display:grid;gap:8px;max-height:100%}
+.song{display:flex;align-items:center;gap:8px;border-radius:12px;background:var(--panel);border:2px solid var(--line);padding-right:8px}
+.song.on{border-color:var(--goal)}
+.song .pick{flex:1;border:0;background:none;text-align:left;padding:10px 14px;white-space:normal;display:grid;gap:2px}
+.song b{overflow-wrap:anywhere}
+.song small{color:var(--dim);font-size:14px}
+.song .del{background:none;border-color:transparent;color:var(--dim)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;align-items:end}
+body.drop::after{content:"Suelta aquí tu acapella";position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#110d0ae6;border:4px dashed var(--goal);font-size:32px;font-weight:700}
+[hidden]{display:none!important}
+
+footer{justify-content:space-between}
+#dots{display:flex;gap:6px;flex-wrap:wrap}
+#dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+#dots .ok{background:var(--ok);border-color:var(--ok)}#dots .skip{background:var(--off);border-color:var(--off)}#dots .now{border-color:var(--goal)}
+#dots{flex:1 1 200px}
+#dots button{min-height:0;width:20px;height:28px;padding:0;border-radius:5px;border:2px solid var(--line);background:none}
+#dots button.ok{background:var(--ok);border-color:var(--ok)}#dots button.skip{background:var(--off);border-color:var(--off)}#dots button.now{border-color:var(--goal);box-shadow:0 0 0 2px var(--goal)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+
+dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:22px}
+dialog::backdrop{background:#000a}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+select{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--goal)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--goal)}
+#progress-body{display:grid;gap:14px}
+
+#about{width:min(440px,calc(100vw - 32px));text-align:center}
+#about h2{color:var(--goal);font-size:30px}
+#about p{font-size:15px}#about .by{font-size:18px;font-style:italic}
+#about .legal,#version,#about span{color:var(--dim);font-size:14px}
+#about span{display:block}
+#about a{color:var(--goal);font-weight:700;display:inline-block;padding:8px}
+#dots button.auto{background:#9b8cff;border-color:#9b8cff}
+
+#update{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 max(16px,2vw) 8px;padding:10px 16px;border-radius:14px;background:var(--panel);border:2px solid var(--ok)}
+#update-text{font-weight:700}
+#update-notes{flex:1 1 260px;color:var(--dim);font-size:14px;white-space:pre-line;max-height:6em;overflow:auto}
+.busy #update{display:none}
+#updates{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:8px}
+
+@media(max-width:700px){
+  nav{order:3;flex:1 0 100%}.tools{margin-left:auto}.quiet{padding:0 7px;font-size:15px}
+  .coach{grid-template-columns:auto minmax(0,1fr);gap:8px 12px}.meter{grid-column:1/-1}
+  #capy{width:84px;height:84px}#hint{font-size:17px}
+  kbd{display:none}
+  #dots button{width:16px}.opts{grid-template-columns:minmax(0,1fr)}
+  .actions{width:100%}.actions button{flex:1;padding:0 10px}
+}

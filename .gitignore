@@ -1,0 +1,21 @@
+dist/
+.DS_Store
+.claude/
+
+# Nunca subir canciones al repositorio
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aif
+*.aiff
+
+# Claves y datos privados: la clave de firma vive en el Llavero, nunca aquí
+*.key
+*.pem
+*.p8
+*.p12
+*.clave
+clave-privada*
+.env*
+*.keychain*
